@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شرکت حمل و نقل فولاد ترابر ایرانیان</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- فونت‌های فارسی: ایران‌سنس و وزیر -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=IRANSans:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- آیکون‌های Font Awesome برای جزئیات بیشتر -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    body {
+      font-family: 'Vazirmatn', 'IRANSans', sans-serif;
+      scroll-behavior: smooth;
+      background-color: #f8f9fa;
+    }
+    .menu-item {
+      color: white;
+      font-weight: bold;
+      padding: 0 1.5rem;
+      transition: color 0.3s, transform 0.3s;
+      position: relative;
+    }
+    .menu-item:hover {
+      color: #f5f5f5;
+      transform: scale(1.05);
+    }
+    .menu-item::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #ffffff;
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .menu-item:hover::after {
+      transform: scaleX(1);
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to left, #ea580c, transparent);
+    }
+    .service-card {
+      transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-20px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(234, 88, 12, 0.3);
+      background: linear-gradient(to bottom, #fff, #fff5f0);
+    }
+    .gallery-img {
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+    .gallery-img:hover {
+      transform: scale(1.15) rotate(2deg);
+      filter: brightness(1.2) drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+    }
+    .contact-input {
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      border: 1px solid #4b5563;
+    }
+    .contact-input:focus {
+      border-color: #ea580c;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.25);
+      transform: scale(1.02);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 1.5s ease-out;
+    }
+    .header-bg {
+      background: url('img/71.jpg') no-repeat center/cover; /* عکس ماشین برای هدر - جایگزین کن */
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .header-overlay {
+      background: rgba(15, 23, 42, 0.7); /* overlay تیره برای خوانایی متن */
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .logo {
+      transition: transform 0.4s ease;
+    }
+    .logo:hover {
+      transform: rotate(10deg) scale(1.2);
+    }
+    .click {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px auto;
+      background: linear-gradient(to right, #ea580c, #c2410c);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 15px 30px;
+      font-size: 20px;
+      font-weight: bold;
+      transition: background 0.4s, transform 0.4s, box-shadow 0.4s;
+      box-shadow: 0 6px 12px rgba(234, 88, 12, 0.3);
+    }
+    .click:hover {
+      background: linear-gradient(to right, #c2410c, #ea580c);
+      transform: scale(1.1) translateY(-5px);
+      box-shadow: 0 10px 20px rgba(234, 88, 12, 0.5);
+    }
+    .slogan {
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #ea580c;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      margin-bottom: 1rem;
+    }
+    .footer-bg {
+      background: url('img/68.jpg') no-repeat center/cover; /* عکس ماشین برای فوتر - جایگزین کن */
+      position: relative;
+    }
+    .footer-overlay {
+      background: rgba(0, 0, 0, 0.8); /* overlay قوی‌تر برای خوانایی */
+      padding: 60px 0;
+    }
+    .testimonial-card {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .testimonial-card:hover {
+      transform: rotate(3deg) scale(1.05);
+      box-shadow: 0 10px 20px rgba(234, 88, 12, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+    <!-- هدر بهبودیافته با background عکس ماشین و overlay -->
+    <header class="bg-gradient-to-b from-[#0f172a] to-[#1e293b] text-white shadow-xl sticky top-0 z-50 relative">
+      <div class="header-overlay"></div>
+      <div class="container mx-auto px-4 relative z-10">
+        <!-- بخش بالا - لوگو و نام شرکت -->
+        <div class="flex items-center justify-between py-6">
+          <div class="flex items-center space-x-reverse space-x-4">
+            <img src="foulad.png" alt="لوگو شرکت" class="h-20 w-20 rounded-full object-cover shadow-lg logo">
+            <div>
+              <h1 class="text-3xl md:text-4xl font-bold">شرکت حمل و نقل فولاد ترابر ایرانیان</h1>
+              <p class="text-sm opacity-80">بیش از ۳۰ سال سابقه در حمل و نقل سنگین</p>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center space-x-reverse space-x-8 text-lg">
+            <span class="flex items-center bg-[#ea580c] px-4 py-2 rounded-full shadow-md"><i class="fas fa-phone-alt ml-2"></i> 021-55296074</span>
+            <span class="flex items-center bg-[#ea580c] px-4 py-2 rounded-full shadow-md"><i class="fas fa-envelope ml-2"></i> fti.co1402@gmail.com</span>
+          </div>
+        </div>
+
+        <!-- نوار منو نارنجی با افکت‌های شیک‌تر -->
+        <nav class="bg-[#ea580c] rounded-full px-10 py-4 shadow-2xl relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#c2410c] opacity-30"></div>
+          <ul class="flex justify-center space-x-reverse space-x-10 relative z-10">
+            <li><a href="index.html#home" class="menu-item">صفحه اصلی</a></li>
+            <li><a href="khadamat.html#services" class="menu-item">خدمات ما</a></li>
+            <li><a href="namayesh.html" class="menu-item">گالری ماشین‌آلات</a></li>
+            <li><a href="phone.html#contact" class="menu-item">تماس با ما</a></li>
+            <li><a href="map.html#address" class="menu-item">نشانی ما</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- گالری ماشین‌آلات با جزئیات بیشتر و hover چرخشی -->
+    <section id="gallery" class="py-24 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="section-title text-center mb-20 text-[#0f172a]">گالری ماشین‌آلات سنگین</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div class="relative overflow-hidden rounded-3xl shadow-2xl animate-fade-in delay-200">
+            <img src="img/img-05.jpg" alt="کفی" class="gallery-img w-full h-64 object-cover">
+            <p class="absolute bottom-4 right-4 bg-[#ea580c] text-white px-4 py-2 rounded-full text-sm font-bold shadow-md">کفی</p>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl shadow-2xl animate-fade-in delay-400">
+            <img src="img/img-03.jpg" alt="کمرشکن" class="gallery-img w-full h-64 object-cover">
+            <p class="absolute bottom-4 right-4 bg-[#ea580c] text-white px-4 py-2 rounded-full text-sm font-bold shadow-md">کمرشکن</p>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl shadow-2xl animate-fade-in delay-600">
+            <img src="img/IMG_1705.jpg" alt="بوژی پایپ" class="gallery-img w-full h-64 object-cover">
+            <p class="absolute bottom-4 right-4 bg-[#ea580c] text-white px-4 py-2 rounded-full text-sm font-bold shadow-md">بوژی پایپ</p>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl shadow-2xl animate-fade-in delay-200">
+            <img src="img/img-01.jpg" alt="کفی کشوئی" class="gallery-img w-full h-64 object-cover">
+            <p class="absolute bottom-4 right-4 bg-[#ea580c] text-white px-4 py-2 rounded-full text-sm font-bold shadow-md">کفی کشوئی</p>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl shadow-2xl animate-fade-in delay-400">
+            <img src="img/img-02.jpg" alt="پایپ" class="gallery-img w-full h-64 object-cover">
+            <p class="absolute bottom-4 right-4 bg-[#ea580c] text-white px-4 py-2 rounded-full text-sm font-bold shadow-md">پایپ</p>
+          </div>
+          <div class="relative overflow-hidden rounded-3xl shadow-2xl animate-fade-in delay-600">
+            <img src="img/IMG_1471.jpg" alt="بوژی" class="gallery-img w-full h-64 object-cover">
+            <p class="absolute bottom-4 right-4 bg-[#ea580c] text-white px-4 py-2 rounded-full text-sm font-bold shadow-md">بوژی</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- فوتر با background عکس ماشین، overlay قوی‌تر، فرم جذاب‌تر و slogan -->
+    <footer class="py-4 bg-[#000000] text-white text-center">
+      <div class="footer-overlay">
+        <div class="container mx-auto px-4">
+          <h4 class="slogan text-4xl mb-6">یک مسیر جدید منتظر شماست – با ما همراه شوید!</h4>
+          <p class="text-lg mb-8">&copy; شرکت حمل و نقل فولاد ترابر ایرانیان - بیش از ۳۰ سال سابقه درخشان در صنعت حمل و نقل. خدمات ایمن، سریع و حرفه‌ای.</p>
+          <div class="flex justify-center space-x-8 mb-6">
+            <a href="#" class="text-[#ea580c] hover:text-white transition text-4xl"><i class="fab fa-instagram"></i></a>
+          </div>
+          <div class="text-sm opacity-70">
+            <a href="#home" class="hover:underline mx-2">بالای صفحه</a> | <a href="#privacy" class="hover:underline mx-2">حریم خصوصی</a> | <a href="#terms" class="hover:underline mx-2">شرایط استفاده</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>
